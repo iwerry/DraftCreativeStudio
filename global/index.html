@@ -92,6 +92,17 @@ article .pill{font-size:15px;margin-top:18px}
 #skills summary{margin-bottom:12px}
 #skills[open] summary{margin-bottom:28px}
 @media(max-width:820px){.offers{max-width:100%}.offers .pill{font-size:14px;padding:14px 12px}}
+[hidden]{display:none!important}
+.training summary{font-size:20px;letter-spacing:-.025em}.training ul{padding-left:20px;line-height:1.8}.training a{color:#ff956a}
+#brief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:32px;padding:clamp(16px,3vw,46px);background:#15141cee;border:1px solid var(--l);border-radius:24px;max-width:900px}
+#brief label{display:grid;gap:10px;font-size:15px}
+#brief .wide{grid-column:1/-1}
+#brief :is(input,textarea,select){font:inherit;font-size:16px;width:100%;min-width:0;color:#fff;border:1px solid #ffffff45;border-radius:10px;padding:14px;background:#0b0b11}
+#brief textarea{resize:vertical}
+#brief button{width:auto;height:auto;margin:0;font:bold 15px Arial;letter-spacing:0;text-transform:none}
+#brief output{color:#ddd;line-height:1.5}
+#alternative{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:640px){#brief{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header id="top"><a href="#top" class=logo>Draft</a>
 <nav class=menu><a href="#services">Services</a><a href="#work">Work</a><a href="#studio">Studio</a></nav>
@@ -106,8 +117,8 @@ article .pill{font-size:15px;margin-top:18px}
 <div class=row><small>01 / KINETIC FORM</small><button id=play aria-label="Animation">Ⅱ</button></div>
 </div>
 <section id=services><div class=tag>Custom development</div>
-<div class=cards><article id=web><h3>Websites & apps</h3><p>From a launch page to a working MVP. We design the screens and build the responsive front end.</p><a class=pill href="mailto:draftcs21@gmail.com?subject=Draft%20%7C%20Web">Request a quote ↗</a></article>
-<article id=ai><h3>Custom AI tools</h3><p>We turn repetitive creative tasks into reusable tools, from generating video variations to reviewing interfaces.</p><a class=pill href="mailto:draftcs21@gmail.com?subject=Draft%20%7C%20AI">Request a quote ↗</a></article></div>
+<div class=cards><article id=web><h3>Websites & apps</h3><p>From a launch page to a working MVP. We design the screens and build the responsive front end.</p><a class=pill href="#contact" data-topic="Web">Request a quote ↗</a></article>
+<article id=ai><h3>Custom AI tools</h3><p>We turn repetitive creative tasks into reusable tools, from generating video variations to reviewing interfaces.</p><a class=pill href="#contact" data-topic="AI">Request a quote ↗</a></article></div>
 <details id=editorial><summary>Audiovisual & editorial support</summary><p>Commission a product film on its own or add photography, filming, live production, research and fact-checking to a digital launch.</p></details></section>
 <section id=work><div class=tag>Selected work</div>
 <h2>Built for clients<em>.</em></h2>
@@ -122,7 +133,7 @@ article .pill{font-size:15px;margin-top:18px}
 <div class=tag>In development</div>
 <h2>Motyro<em>.</em></h2>
 <p>A multilingual AI workspace for creative teams. The goal is to carry the same brief, files and context from a first draft to images, audio and video. We’re designing for the languages of the world’s ten largest economies by GDP.</p>
-<a class="pill hot" href="mailto:draftcs21@gmail.com?subject=Motyro%20%7C%20Partnership">Discuss a partnership ↗</a>
+<a class="pill hot" href="#contact" data-topic="Motyro">Discuss a partnership ↗</a>
 <div class=links><a href="https://www.instagram.com/motyro.ai/">Instagram ↗</a><a href="https://x.com/motyroai">X ↗</a></div></div>
 <div class=stage aria-hidden=true><b>Motyro</b><small>TEXT · IMAGE · AUDIO · VIDEO</small></div></div>
 <details id=skills><summary>Explore 6 open-source AI skills</summary><a href="https://github.com/iwerry/creator-skill-universal">Creator Skill Universal ↗<p>Create, test and package reusable AI skills.</p></a>
@@ -134,10 +145,28 @@ article .pill{font-size:15px;margin-top:18px}
 </details></section>
 <section class=split id=studio><div><div class=tag>Brazil</div><h2>Daniel Rodrigues</h2><small>Solutions Developer & AI Creative</small></div>
 <div><p>I lead Draft from Brazil, working remotely with teams worldwide. I design interfaces and build them in React and TypeScript. Ten years in audiovisual production taught me how to guide attention, from the first screen to the final interaction.</p>
-<div class=links><a href="https://iwerry.github.io/danielrodrigues-cv.in/">Portfolio ↗</a><a href="https://www.linkedin.com/in/danielrodrigues-ux/">LinkedIn ↗</a><a href="https://github.com/iwerry">GitHub ↗</a></div></div></section>
+<details class=training><summary>Daniel’s technical training</summary>
+<ul><li>Claude Code 101 · Anthropic</li><li>Agents and Workflows · OpenAI Academy</li><li>Directing Agents · Grok University</li></ul>
+<a href="https://iwerry.github.io/danielrodrigues-cv.in/#certifications" target="_blank" rel="noopener noreferrer">View credentials ↗</a></details><div class=links><a href="https://iwerry.github.io/danielrodrigues-cv.in/">Portfolio ↗</a><a href="https://www.linkedin.com/in/danielrodrigues-ux/">LinkedIn ↗</a><a href="https://github.com/iwerry">GitHub ↗</a></div></div></section>
 <section id=contact><div class=tag>Custom projects</div><h2>Tell us what you need<em>.</em></h2>
 <p>Send a short brief with your goal, audience and deadline. We’ll propose a scope, timeline and budget.</p>
-<a class="pill hot" href="mailto:draftcs21@gmail.com?subject=Project%20brief">Request a proposal ↗</a><div class=links><a href="mailto:draftcs21@gmail.com">draftcs21@gmail.com</a></div></section></main>
+<form id="brief" method="post" action="/api/contact"
+ data-sent="Your request was accepted for delivery."
+ data-failed="Delivery unconfirmed. Keep your brief and try LinkedIn."
+ data-offline="Direct delivery is unavailable. Copy your brief and paste it into a LinkedIn message to Daniel."
+ data-copied="Copied. Paste your message on LinkedIn.">
+<label>Your name<input name=name required maxlength=90 autocomplete=name></label>
+<label>Your email<input name=email type=email required maxlength=254 autocomplete=email></label>
+<label class=wide>Project type<select name=topic>
+<option value=Web>Websites & apps</option>
+<option value=AI>Custom AI tools</option>
+<option value=Motyro>Motyro</option><option value=Other>Other</option></select></label>
+<label class=wide>Project brief<textarea name=brief rows=5 required minlength=10 maxlength=2000 placeholder="Goal, audience and timeline"></textarea></label>
+<input name=website tabindex="-1" hidden autocomplete=off>
+<output class=wide aria-live=polite></output>
+<button hidden type=submit class="pill hot">Send request ↗</button>
+<div class=wide id=alternative><button type=button class="pill hot">Copy brief</button> <a class=pill href="https://www.linkedin.com/in/danielrodrigues-ux/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+</form></section></main>
 <footer><small>Draft Creative Studio Ltda</small><a href="#top">Back to top ↑</a></footer>
 <script>
 if(location.hash==='#editorial') document.getElementById('editorial').open=true
@@ -147,7 +176,7 @@ for(let i=0;i<34;i++){
  ring.style.setProperty('--r',i*5.3+'deg')
  document.querySelector('.stage').append(ring)
 }
-const c=document.querySelector('canvas'),ctx=c.getContext('2d'),btn=document.querySelector('button')
+const c=document.querySelector('canvas'),ctx=c.getContext('2d'),btn=document.querySelector('#play')
 const {sin,cos,PI}=Math
 let t=0,dx=0,dy=0,visible=true,last=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
 function draw(){
