@@ -1,3 +1,4 @@
+import {publish,sitemap} from "./discovery.mjs"
 import {icon,wordmark,scene,css,motion} from './identity.mjs'
 import {mkdirSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
 import {createServer} from 'node:http'
@@ -5,7 +6,7 @@ import {Script} from 'node:vm'
 import assert from 'node:assert/strict'
 const origin='https://draftcreative.com.br'
 const headers={
- 'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; connect-src 'self'; form-action 'self'",
+ 'Content-Security-Policy':"default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'",
  'X-Content-Type-Options':'nosniff',
  'X-Frame-Options':'DENY',
  'Referrer-Policy':'strict-origin-when-cross-origin',
@@ -19,6 +20,7 @@ function save(path,data){
 }
 rmSync('dist',{recursive:true,force:true})
 save('/draft.svg',wordmark)
+save('/draft-card.png',Buffer.from(readFileSync('previews/card.png.b64','utf8'),'base64'))
 save('/icon-urucum.png',Buffer.from(readFileSync('previews/icon-urucum.png.b64','utf8'),'base64'))
 save('/draft-icon.svg',icon)
 for(const id of ['entre-elas','brasil-mostra-japao','foto-cidade','fotografia']){
@@ -49,13 +51,13 @@ for(const [i,path] of locales.entries()){
  JSON.parse(page.match(/application\/ld\+json">([^<]+)/)[1])
  for(const [,id] of page.matchAll(/href="#([^"]+)"/g)) assert(new RegExp('id="?'+id+'[" >]').test(page),id)
  for(const link of locales) assert(page.includes('href="'+link+'"'))
- save(path+'index.html',page)
+ save(path+'index.html',publish(page,i,save))
 }
 for(const [path,target] of Object.entries(legacy)){
  save(path+'/index.html','<!doctype html><meta charset=utf-8><meta http-equiv=refresh content="0;url='+target+'"><link rel=canonical href="'+origin+target.split('#')[0]+'"><title>Draft</title><a href="'+target+'">Draft Creative Studio →</a>')
 }
 save('/robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n')
-save('/sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+locales.map(p=>'<url><loc>'+origin+p+'</loc></url>').join('')+'</urlset>')
+save('/sitemap.xml',sitemap())
 save('/_headers','/*\n'+Object.entries(headers).map(([k,v])=>'  '+k+': '+v).join('\n')+'\n')
 save('/404.html','<!doctype html><meta charset=utf-8><title>404 | Draft</title><h1>404</h1><a href="/">Draft Creative Studio ↗</a>')
 console.log('Validated three locales, six legacy routes, structured data, anchors and JS.')
