@@ -1,3 +1,4 @@
+import {icon,wordmark,scene,css,motion} from './identity.mjs'
 import {mkdirSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
 import {createServer} from 'node:http'
 import {Script} from 'node:vm'
@@ -17,15 +18,24 @@ function save(path,data){
  writeFileSync('dist'+path,data)
 }
 rmSync('dist',{recursive:true,force:true})
+save('/draft.svg',wordmark)
+save('/draft-icon.svg',icon)
 const locales=['/','/es/','/pt-br/']
 const legacy={'/services':'/#services','/servicos':'/pt-br/#services','/projects':'/#work','/projetos':'/pt-br/#work','/investigative-journalism':'/#editorial','/osint':'/#editorial'}
 for(const [i,path] of locales.entries()){
  const source=readFileSync('global'+path+'index.html','utf8')
- const js=source.match(/<script>([\s\S]*?)<\/script>/)[1]
+ const original=source.match(/<script>([\s\S]*?)<\/script>/)[1]
+ const js=original+motion
  new Script(js)
  assert.equal(js,files.get('/studio.js')??js)
  save('/studio.js',js)
- const page=source.replace('<script>'+js+'</script>','<script src="/studio.js" defer></script>')
+ const page=source.replace('<script>'+original+'</script>','<script src="/studio.js" defer></script>')
+  .replace(/<link rel="icon".*?>/,'<link rel="icon" href="/draft-icon.svg" type="image/svg+xml">')
+  .replace(/\.logo:before\{[^}]*\}/,'')
+  .replace('</style>',css+'</style>')
+  .replace('<header id="top">',scene+'<header id="top">')
+  .replace('class=logo>Draft</a>','class=logo><img src="/draft.svg" width="278" height="66" alt="Draft"></a>')
+ assert(page.includes('src="/draft.svg"') && page.includes('class="depth"'))
  assert(page.includes('<html lang="'+['en','es','pt-BR'][i]+'"'))
  assert(page.includes('rel=canonical href="'+origin+path+'"'))
  assert(!/workers\.dev|draftcreativestudio\.com|\[\[/.test(page))
@@ -45,7 +55,7 @@ console.log('Validated three locales, six legacy routes, structured data, anchor
 if(process.argv.includes('--serve')) createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname
  const key=files.has(path)?path:path.replace(/\/?$/,'/')+'index.html'
- const mime=key.endsWith('.js')?'text/javascript':key.endsWith('.xml')?'application/xml':key.endsWith('.html')?'text/html':'text/plain'
+ const mime=key.endsWith('.svg')?'image/svg+xml':key.endsWith('.js')?'text/javascript':key.endsWith('.xml')?'application/xml':key.endsWith('.html')?'text/html':'text/plain'
  res.writeHead(files.has(key)?200:404,{...headers,'Content-Type':mime+'; charset=utf-8'})
  res.end(files.get(key)??files.get('/404.html'))
 }).listen(3000,'127.0.0.1')
