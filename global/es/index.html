@@ -208,7 +208,7 @@ function draw(){
 }
 new ResizeObserver(()=>{
  const d=Math.min(1.6,devicePixelRatio)
- c.width=c.clientWidth*d;c.height=c.clientHeight*d;draw()
+ c.width=c.clientWidth*d;c.height=c.clientHeight*d;renderHero()
 }).observe(c)
 new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(c)
 c.parentElement.onpointermove=e=>{
@@ -219,11 +219,7 @@ function state(){
  btn.textContent=paused?'▶':'Ⅱ'
  btn.setAttribute('aria-pressed',String(!paused))
 }
-btn.onclick=()=>{paused=!paused;state()}
+btn.onclick=()=>{paused=!paused;state();settle()}
 state()
-function tick(now){
- if(visible&&!paused&&now-last>=32){t+=Math.min(now-last,60)*.00052;last=now;draw()}
- requestAnimationFrame(tick)
-}
-requestAnimationFrame(tick)
+
 </script></html>
