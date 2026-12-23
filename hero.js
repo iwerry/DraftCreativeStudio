@@ -213,10 +213,22 @@ function headline(id){
  heroTitle.replaceChildren(...nodes)
  caption.textContent='0'+(id+1)+' — 07 / '+labels[id]
 }
+let manual=null
+function stepForm(direction){
+ const destination=((manual?.to??current)+direction+lines.length)%lines.length
+ cloud=null
+ if(paused||destination===current){
+  manual=null
+  elapsed=destination*(hold+travel)
+ }else manual={from:current,to:destination,ms:0}
+ renderHero()
+}
+document.getElementById('prev').onclick=()=>stepForm(-1)
+document.getElementById('next').onclick=()=>stepForm(1)
 function renderHero(){
  if(!c.width||!c.height)return
- const period=hold+travel,slot=Math.floor(elapsed/period)%lines.length,next=(slot+1)%lines.length
- const phase=(elapsed%period-hold)/travel
+ const period=hold+travel,slot=manual?.from??Math.floor(elapsed/period)%lines.length,next=manual?.to??(slot+1)%lines.length
+ const phase=manual?manual.ms/950:(elapsed%period-hold)/travel
  headline(phase<.5?slot:next)
  if(phase<=0){cloud=null;surface(slot);heroTitle.style.opacity='1';heroTitle.style.transform='';return}
  if(!cloud)cloud=particles(slot,next)
@@ -241,10 +253,15 @@ function renderHero(){
  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1
 }
 function animate(now){
+ if(!paused&&!document.hidden&&lit)follow()
  if(visible&&!paused&&!document.hidden&&now-last>=32){
   const dt=Math.min(now-last,55)
-  last=now;elapsed+=dt;t+=dt*.00052
-  follow();renderHero()
+  last=now;t+=dt*.00052
+  if(manual){
+   manual.ms+=dt
+   if(manual.ms>=950){elapsed=manual.to*(hold+travel);manual=null;cloud=null}
+  }else elapsed+=dt
+  renderHero()
  }
  requestAnimationFrame(animate)
 }
@@ -253,8 +270,8 @@ heroTitle.setAttribute('aria-label',lines[0].replaceAll('|',' '))
 requestAnimationFrame(animate)
 function settle(){
  if(!paused)return
- const phase=elapsed%(hold+travel)
- if(phase>hold)elapsed+=hold+travel-phase
+ if(manual){elapsed=manual.to*(hold+travel);manual=null;cloud=null}
+ else if(elapsed%(hold+travel)>hold)elapsed=current*(hold+travel)
  renderHero()
 }
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>requestAnimationFrame(settle))
@@ -292,3 +309,101 @@ function scrollEcho(){if(!echoRequest)echoRequest=requestAnimationFrame(updateEc
 addEventListener('scroll',scrollEcho,{passive:true})
 btn.addEventListener('click',scrollEcho)
 new IntersectionObserver(scrollEcho).observe(c)
+
+// Cursor contact feedback. Keep native links, inputs and focus behavior.
+const hotspot='a,button,summary,input,textarea,select'
+let releaseTimer
+document.addEventListener('pointerover',e=>{
+ if(e.pointerType==='mouse')glow.classList.toggle('near',!!e.target.closest(hotspot))
+})
+document.addEventListener('pointerdown',e=>{
+ if(paused||e.pointerType!=='mouse'||!e.target.closest(hotspot))return
+ glow.classList.add('press')
+ clearTimeout(releaseTimer)
+ releaseTimer=setTimeout(()=>glow.classList.remove('press'),240)
+})
+// Sample only the pale branches of the supplied Urucum icon.
+// The original PNG stays in the card as a no-script and reduced-motion fallback.
+async function growTree(){
+ const treeReduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const stage=document.querySelector('.stage')
+ const source=stage.querySelector('.urucum'),canvas=stage.querySelector('.tree')
+ await source.decode()
+ const paint=canvas.getContext('2d')
+ const mask=document.createElement('canvas')
+ mask.width=mask.height=216
+ const sampleCtx=mask.getContext('2d')
+ sampleCtx.drawImage(source,0,0,216,216)
+ const pixels=sampleCtx.getImageData(0,0,216,216).data
+ const seeds=[]
+ for(let y=1;y<215;y+=2)for(let x=1;x<215;x+=2){
+  const k=4*(y*216+x)
+  if(pixels[k+1]<180||pixels[k+3]<160)continue
+  const edge=pixels[k-7]<180||pixels[k+9]<180||pixels[k-1727]<180||pixels[k+1729]<180
+  seeds.push({x:(x-108)/164,y:(189-y)/164,phase:Math.random()*tau,edge})
+ }
+ if(!paint||seeds.length<300)return
+ let active=false,clock=0,prev=0,frame=0,tx=0,ty=0,aimX=0,aimY=0
+ function resize(){
+  const ratio=Math.min(2,devicePixelRatio)
+  canvas.width=Math.round(stage.clientWidth*ratio)
+  canvas.height=Math.round(stage.clientHeight*ratio)
+ }
+ resize()
+ new ResizeObserver(resize).observe(stage)
+ stage.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse')return
+  const r=stage.getBoundingClientRect()
+  aimX=(e.clientX-r.left)/r.width-.5;aimY=(e.clientY-r.top)/r.height-.5
+ })
+ stage.addEventListener('pointerleave',()=>{aimX=aimY=0})
+ function treeFrame(now){
+  frame=0
+  if(!active||paused||document.hidden||treeReduced.matches){stage.classList.remove('ready');return}
+  frame=requestAnimationFrame(treeFrame)
+  if(now-prev<33)return
+  clock+=Math.min(55,now-prev)*.001;prev=now
+  tx+=(aimX-tx)*.09;ty+=(aimY-ty)*.09
+  const w=canvas.width,h=canvas.height
+  if(!w||!h)return
+  const size=h*.58
+  const phase=clock%11
+  const grow=ease(clamp((phase+.35)/2.4)),release=ease(clamp((phase-9)/2))
+  const wave=(clock*.56)%1.45-.2
+  const yaw=.23*sin(clock*.88)+tx*.62
+  paint.clearRect(0,0,w,h)
+  paint.globalCompositeOperation='lighter'
+  for(const seed of seeds){
+   const {x,y,edge,phase:a}=seed
+   const flight=clamp((y-grow+.12)*3.1)+release
+   const front=Math.max(0,1-Math.abs(y-wave)/.14)
+   const twist=a+clock*1.1+y*4
+   const depth=.05*sin(x*33+clock*2+y*6)+flight*.25*cos(twist)
+   const bend=.012*sin(y*5+clock*1.8)*y*y
+   const u=x*cos(yaw)+depth*sin(yaw)+bend+flight*.54*cos(twist)
+   const v=y+.009*sin(clock*2+x*7)*y+flight*.43*sin(twist)+ty*depth
+   const xx=w*.5+u*size,yy=h*.674-v*size
+   const radius=size*(edge?.009:.007)*(1+.4*front+.15*sin(a+clock*2))
+   paint.globalAlpha=(.78-.58*flight)*(.86+.14*sin(a+clock*2))
+   paint.fillStyle=front>.38||edge?'#ffcf93':x<0?'#ff5c23':'#ff702e'
+   paint.fillRect(xx-radius*.5,yy-radius*.5,radius,radius)
+   if(edge||front>.6){
+    paint.globalAlpha=.14*(1-flight)
+    paint.fillStyle='#ff571d'
+    paint.fillRect(xx-radius,yy-radius,radius*2,radius*2)
+   }
+  }
+  stage.classList.add('ready')
+ }
+ function sync(){
+  if(frame)cancelAnimationFrame(frame)
+  frame=0
+  if(active&&!paused&&!document.hidden&&!treeReduced.matches)frame=requestAnimationFrame(treeFrame)
+  else{stage.classList.remove('ready');paint.clearRect(0,0,canvas.width,canvas.height)}
+ }
+ new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()}).observe(stage)
+ document.addEventListener('visibilitychange',sync)
+ btn.addEventListener('click',sync)
+ treeReduced.addEventListener('change',sync)
+}
+growTree().catch(()=>document.querySelector('.stage').classList.remove('ready'))
