@@ -65,15 +65,10 @@ canvas{width:108%;height:78vw;right:-4%;top:auto;bottom:0}
 h1{font-size:min(8.25vw,155px);line-height:.93;letter-spacing:-.076em}
 .more{display:inline-block;padding:14px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
-.art{aspect-ratio:1.65;display:grid;align-items:center;overflow:hidden;position:relative;isolation:isolate;border-radius:18px;color:white}
-.art b{font:700 5vw/.87 Arial;letter-spacing:-.085em;padding:8%;transition:transform .5s}
-.art:before,.art:after{content:'';position:absolute;z-index:-1;transition:transform .7s}
-.one{background:#462141}.one b{font:italic 6vw/.78 Georgia}
-.one:before,.one:after{background:linear-gradient(55deg,#81356d,#ffbfaa);width:57%;height:132%;border-radius:100%;right:2%;transform:rotate(34deg)}
-.one:after{right:-20%;transform:rotate(-25deg);opacity:.7}
-.two{background:#efeee4;color:#131516}.two:before{width:52%;aspect-ratio:1;background:#ef3927;border-radius:50%;right:6%}
-.two:after{width:35%;height:100%;right:-12%;background:repeating-linear-gradient(90deg,#191919 0 2px,transparent 2px 9px);transform:skew(-25deg)}
-.cards a:hover b{transform:translateX(3%)}.cards a:hover .art:before{transform:rotate(60deg) scale(1.18)}
+.art.preview{aspect-ratio:1500/702;overflow:hidden;border-radius:14px;background:#191824;border:1px solid var(--l)}
+.preview img{display:block;width:100%;height:auto}
+#work .cards a{min-width:0}
+#work .cards a:hover .preview,#work .cards a:focus-visible .preview{border-color:var(--o)}
 h3{font-size:clamp(24px,2.4vw,50px);letter-spacing:-.055em;margin:22px 0 10px}
 .work p,details p{letter-spacing:normal;margin-top:14px;max-width:62ch}
 :focus-visible{outline:3px solid #ffc193;outline-offset:4px}
@@ -117,8 +112,10 @@ article .pill{font-size:15px;margin-top:18px}
 <section id=work><div class=tag>Selected work</div>
 <h2>Built for clients<em>.</em></h2>
 <div class=cards>
-<a href="https://www.projetoentreelas.com.br/"><div class="art one"><b>Entre<br>Elas</b></div><h3>Entre Elas ↗</h3><p>A website for women looking for free vocational training. The design gives course information and enrollment a clear order.</p></a>
-<a href="https://brasilmostrajapao.com.br/"><div class="art two"><b>Brasil<br>Mostra Japão</b></div><h3>Brasil Mostra Japão ↗</h3><p>A digital home for a cultural event connecting Brazil and Japan. Visitors can explore the event and its program in one place.</p></a>
+<a href="https://www.projetoentreelas.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Entre Elas · Opens in a new tab"><div class="art preview"><img src="/work/entre-elas.jpg" width="1500" height="702" alt="" loading="lazy" decoding="async"></div><h3>Entre Elas ↗</h3><p>Vocational training for women</p></a>
+<a href="https://brasilmostrajapao.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Brasil Mostra Japão · Opens in a new tab"><div class="art preview"><img src="/work/brasil-mostra-japao.jpg" width="1500" height="702" alt="" loading="lazy" decoding="async"></div><h3>Brasil Mostra Japão ↗</h3><p>Brazil–Japan cultural festival</p></a>
+<a href="https://fotocidadedf.com.br/" target="_blank" rel="noopener noreferrer" aria-label="FotoCidade DF · Opens in a new tab"><div class="art preview"><img src="/work/foto-cidade.jpg" width="1500" height="702" alt="" loading="lazy" decoding="async"></div><h3>FotoCidade DF ↗</h3><p>Community mapping and photography</p></a>
+<a href="https://fotografiabsb.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Alfabetização do Olhar · Opens in a new tab"><div class="art preview"><img src="/work/fotografia.jpg" width="1500" height="702" alt="" loading="lazy" decoding="async"></div><h3>Alfabetização do Olhar ↗</h3><p>Online photography course</p></a>
 </div></section>
 <section id=products><div class=tag>Studio products & tools</div>
 <div class=split style="margin-top:3rem"><div>
@@ -135,8 +132,8 @@ article .pill{font-size:15px;margin-top:18px}
 <a href="https://github.com/iwerry/linkedin-skills-pro">LinkedIn Profile Optimizer ↗<p>Clarify headlines, experience and skills for recruiters.</p></a>
 <a href="https://github.com/iwerry/jornalism.skill">Investigative Journalism Skill ↗<p>Structure open-source research and verify sources and locations.</p></a>
 </details></section>
-<section class=split id=studio><div><div class=tag>Brasília · Brazil</div><h2>Daniel Rodrigues</h2><small>Solutions Developer & AI Creative</small></div>
-<div><p>I lead Draft from Brasília, working remotely with teams worldwide. I design interfaces and build them in React and TypeScript. Ten years in audiovisual production taught me how to guide attention, from the first screen to the final interaction.</p>
+<section class=split id=studio><div><div class=tag>Brazil</div><h2>Daniel Rodrigues</h2><small>Solutions Developer & AI Creative</small></div>
+<div><p>I lead Draft from Brazil, working remotely with teams worldwide. I design interfaces and build them in React and TypeScript. Ten years in audiovisual production taught me how to guide attention, from the first screen to the final interaction.</p>
 <div class=links><a href="https://iwerry.github.io/danielrodrigues-cv.in/">Portfolio ↗</a><a href="https://www.linkedin.com/in/danielrodrigues-ux/">LinkedIn ↗</a><a href="https://github.com/iwerry">GitHub ↗</a></div></div></section>
 <section id=contact><div class=tag>Custom projects</div><h2>Tell us what you need<em>.</em></h2>
 <p>Send a short brief with your goal, audience and deadline. We’ll propose a scope, timeline and budget.</p>
