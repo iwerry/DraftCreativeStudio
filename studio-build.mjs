@@ -5,7 +5,7 @@ import {Script} from 'node:vm'
 import assert from 'node:assert/strict'
 const origin='https://draftcreative.com.br'
 const headers={
- 'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'",
+ 'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; connect-src 'self'; form-action 'self'",
  'X-Content-Type-Options':'nosniff',
  'X-Frame-Options':'DENY',
  'Referrer-Policy':'strict-origin-when-cross-origin',
@@ -30,7 +30,7 @@ const legacy={'/services':'/#services','/servicos':'/pt-br/#services','/projects
 for(const [i,path] of locales.entries()){
  const source=readFileSync('global'+path+'index.html','utf8')
  const original=source.match(/<script>([\s\S]*?)<\/script>/)[1]
- const js=original+motion
+ const js=original+motion+'\n'+readFileSync('contact.js','utf8')
  new Script(js)
  assert.equal(js,files.get('/studio.js')??js)
  save('/studio.js',js)
