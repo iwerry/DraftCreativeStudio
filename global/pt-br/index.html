@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Draft Creative Studio — UX/UI, IA criativa e desenvolvimento</title>
+<meta name=description content="Daniel Rodrigues cria interfaces, aplicações web e vídeos com IA para equipes no mundo todo.">
+<link rel=canonical href="https://draftcreativestudio.com/pt-br/">
+<link rel=alternate hreflang=en href="https://draftcreativestudio.com/">
+<link rel=alternate hreflang=es href="https://draftcreativestudio.com/es/">
+<link rel=alternate hreflang=pt-BR href="https://draftcreativestudio.com/pt-br/">
+<link rel=alternate hreflang=x-default href="https://draftcreativestudio.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Draft Creative Studio","legalName":"Draft Creative Studio Ltda","url":"https://draftcreativestudio.com/","founder":{"@type":"Person","name":"Daniel Rodrigues","sameAs":["https://www.linkedin.com/in/danielrodrigues-ux/","https://github.com/iwerry"]},"owns":{"@type":"Product","name":"Motyro","sameAs":["https://x.com/motyroai","https://www.instagram.com/motyro.ai/"]}}</script>
+<style>
+*{box-sizing:border-box}
+:root{--o:#ff592c;--l:#ffffff30;color-scheme:dark;scroll-behavior:smooth}
+body{margin:auto;background:#101011;color:#f5f3ed;font:16px Arial,sans-serif;max-width:1900px;padding:0 5vw}
+a,button{color:inherit;text-decoration:none;transition:.25s}
+a:hover,button:hover,[aria-current]{color:var(--o)}
+header,nav,.row,.logo,footer{display:flex;align-items:center;justify-content:space-between;gap:2vw}
+header{height:90px;border-bottom:1px solid var(--l);font-size:14px}
+.logo{font-size:36px;font-weight:900;letter-spacing:-2.5px;gap:10px}
+.logo:before{content:'';display:block;width:31px;height:28px;transform:skew(-19deg);background:repeating-linear-gradient(90deg,var(--o) 0 8px,transparent 8px 11px)}
+small,.tag,button{font:12px monospace;letter-spacing:.07em;text-transform:uppercase}
+.tag{display:flex;align-items:center;gap:12px}
+.tag:before{content:'';width:8px;height:8px;background:var(--o);border-radius:50%}
+.hero{position:relative;isolation:isolate;padding:7vw 0 4vw;overflow:hidden}
+canvas{position:absolute;right:-2%;width:59%;top:0;height:96%;z-index:-1}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(68px,9.4vw,175px);line-height:.86;letter-spacing:-.085em;margin:4vw 0 2vw}
+em{color:var(--o);font-style:normal}
+p{color:#bdbcb9;font-size:clamp(17px,1.4vw,25px);line-height:1.48;max-width:44ch;text-wrap:pretty}
+.hero p{max-width:36vw}
+.pill,button{display:inline-flex;align-items:center;justify-content:center;border-radius:100px;padding:15px 22px;border:1px solid var(--l);background:#101011;gap:24px;cursor:pointer}
+.pill:hover,button:hover{background:#faf7ee;color:black;transform:translateY(-3px)}
+.hot{background:var(--o);color:#100f0e;font-weight:bold;border:none;margin-top:30px}
+button{width:46px;height:46px}
+.hero .row{margin-top:3vw;justify-content:flex-end;color:#aaa}
+section,footer{border-top:1px solid var(--l);padding:6vw 0}
+h2{font-size:clamp(46px,6vw,115px);letter-spacing:-.07em;line-height:1;margin:30px 0}
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:5vw;align-items:center}
+.stage{background:radial-gradient(ellipse at bottom,#5347ad,#201c42 59%,#19192b);border-radius:20px;position:relative;overflow:hidden;aspect-ratio:1.2;display:grid;place-items:center}
+.stage b{font-size:7vw;letter-spacing:-.08em;z-index:1;text-shadow:0 4px 40px #161040}
+.stage i{position:absolute;width:75%;aspect-ratio:1;border:1px solid #d2bcff70;border-radius:48% 52% 66% 34%;transform:rotate(var(--r)) scaleX(.62);animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(calc(var(--r) + 360deg)) scaleX(.62)}}
+.stage small{position:absolute;bottom:7%;text-align:center}
+.links{display:flex;gap:24px;flex-wrap:wrap;margin-top:30px;font-size:15px}
+details,.work{display:block;padding:26px 0;border-bottom:1px solid var(--l)}
+summary,.work{font-size:clamp(24px,3.4vw,62px);letter-spacing:-.05em;cursor:pointer;list-style:none}
+summary:after,.work span{float:right;color:var(--o);content:'+'}
+details[open] summary:after{content:'−'}
+details p{margin-top:18px}
+footer{flex-wrap:wrap;color:#bbb}
+.paused i{animation-play-state:paused}
+@media(max-width:820px){
+header{height:74px}.logo{font-size:30px}nav.menu,header>.pill,.hero .row small{display:none}
+nav{gap:18px}.hero{padding:38px 0 22px}
+canvas{width:108%;height:78vw;right:-4%;top:auto;bottom:0}
+.hero p{max-width:100%}h1{font-size:16vw;margin:30px 0 24px}
+.hero .row{margin-top:58vw}.split{grid-template-columns:1fr;gap:36px}
+.stage b{font-size:15vw}section,footer{padding:52px 0}footer{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none}}
+</style>
+<header id="top"><a href="#top" class=logo>Draft</a>
+<nav class=menu><a href="#work">Projetos</a><a href="#services">Serviços</a><a href="#studio">Estúdio</a></nav>
+<nav><a hreflang=en href="../">EN</a><a hreflang=es href="../es/">ES</a><a hreflang=pt-BR href="../pt-br/">PT</a></nav>
+<a class=pill href="#contact">Conversar ↗</a></header>
+<main ><div class=hero>
+<canvas aria-hidden=true></canvas>
+<div class=tag>Draft Creative Studio</div>
+<h1>Design<em>.</em><br>Código<em>.</em><br>Vídeo<em>.</em></h1>
+<p>Sou Daniel Rodrigues. Crio produtos digitais, desenvolvo aplicações web e dirijo vídeos com IA.</p>
+<a class="pill hot" href="#work">Ver projetos <span>↓</span></a>
+<div class=row><small>01 / KINETIC FORM</small><button id=play aria-label="Animação">Ⅱ</button></div>
+</div>
+<section id=work class=split><div>
+<div class=tag>Em desenvolvimento</div>
+<h2>Motyro<em>.</em></h2>
+<p>Um espaço de criação multilíngue com IA para equipes criativas. A ideia é preservar o contexto e os arquivos do projeto do roteiro à imagem, ao áudio e ao vídeo. Estamos desenvolvendo a plataforma para os idiomas das dez maiores economias por PIB.</p>
+<a class="pill hot" href="https://motyro.draftcs21.workers.dev/">Conhecer a Motyro ↗</a>
+<div class=links><a href="https://www.instagram.com/motyro.ai/">Instagram ↗</a><a href="https://x.com/motyroai">X ↗</a></div></div>
+<div class=stage aria-hidden=true><b>Motyro</b><small>TEXT · IMAGE · AUDIO · VIDEO</small></div></section>
+<a class=work href="https://github.com/iwerry/code2video"><span>↗</span>Code2Video <small>/ Motion</small></a>
+<a class=work href="https://github.com/iwerry/designerx"><span>↗</span>DesignerX <small>/ UX/UI</small></a>
+<section id=services><div class=tag>Serviços</div>
+<details open><summary>UX/UI Design</summary><p>Dos fluxos de uso aos protótipos interativos e sistemas de design reutilizáveis.</p></details>
+<details><summary>Desenvolvimento web</summary><p>Sites e aplicações responsivas com React, TypeScript e integração de APIs.</p></details>
+<details><summary>IA criativa & Motion</summary><p>Direção de arte, storyboards com IA, animação e edição de vídeo para campanhas e lançamentos.</p></details></section>
+<section class=split id=studio><div><div class=tag>Brasília · Brasil</div><h2>Daniel Rodrigues</h2><small>Desenvolvedor de soluções e criativo de IA</small></div>
+<div><p>Fundei a Draft Creative Studio em Brasília. Mais de uma década no audiovisual influencia como desenho interfaces, do ritmo de uma transição à forma de contar a história de um produto. Trabalho remotamente com equipes do mundo todo.</p>
+<div class=links><a href="https://www.linkedin.com/in/danielrodrigues-ux/">LinkedIn ↗</a><a href="https://github.com/iwerry">GitHub ↗</a></div></div></section>
+<section id=contact><div class=tag>Contato</div><h2>Vamos criar juntos.</h2><a class="pill hot" href="mailto:draftcs21@gmail.com">draftcs21@gmail.com ↗</a></section></main>
+<footer><small>Draft Creative Studio Ltda</small><a href="#top">Voltar ao topo ↑</a></footer>
+<script>
+document.querySelector('nav [hreflang="'+document.documentElement.lang+'"]').setAttribute('aria-current','page')
+for(let i=0;i<34;i++){
+ const ring=document.createElement('i')
+ ring.style.setProperty('--r',i*5.3+'deg')
+ document.querySelector('.stage').append(ring)
+}
+const c=document.querySelector('canvas'),ctx=c.getContext('2d'),btn=document.querySelector('button')
+const {sin,cos,PI}=Math
+let t=0,dx=0,dy=0,visible=true,last=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+function draw(){
+ const w=c.width,h=c.height,s=Math.min(w,h)/7.9
+ ctx.setTransform(s,0,0,s,w*.51,h*.51)
+ ctx.clearRect(-10,-10,20,20)
+ const a=.42+.26*sin(t)+dy,b=-.55+.32*cos(t)+dx
+ function knot(u){
+  const r=1.95+.85*cos(3*u),x=r*cos(2*u),y=r*sin(2*u),z=1.1*sin(3*u)
+  let v=y*cos(a)-z*sin(a),d=y*sin(a)+z*cos(a)
+  return [x*cos(b)+d*sin(b),v,d*cos(b)-x*sin(b)]
+ }
+ const rings=[]
+ for(let j=0;j<275;j++){
+  let u=j*PI*2/275,[x,y,z]=knot(u),[X,Y,Z]=knot(u+.001)
+  X-=x;Y-=y;Z-=z
+  const angle=Math.atan2(Y,X),r=.77+.13*sin(5*u+t*2),k=Math.abs(Z)/Math.hypot(X,Y,Z)
+  rings.push({x,y,z,angle,r,k})
+ }
+ rings.sort((a,b)=>a.z-b.z)
+ for(const {x,y,z,angle,r,k} of rings){
+  let g=ctx.createLinearGradient(x-.65*r,y-.75*r,x+.65*r,y+.75*r)
+  g.addColorStop(0,'#ffb678');g.addColorStop(.18,'#ff5722');g.addColorStop(.55,'#ed3206');g.addColorStop(.85,'#881505');g.addColorStop(1,'#ff582c')
+  ctx.beginPath();ctx.ellipse(x,y,r*k+.018,r,angle,0,PI*2)
+  ctx.fillStyle='#230d08';ctx.fill()
+  ctx.globalAlpha=Math.min(1,.77+z*.19)
+  ctx.strokeStyle=g;ctx.lineWidth=.044;ctx.stroke();ctx.globalAlpha=1
+ }
+}
+new ResizeObserver(()=>{
+ const d=Math.min(1.6,devicePixelRatio)
+ c.width=c.clientWidth*d;c.height=c.clientHeight*d;draw()
+}).observe(c)
+new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(c)
+c.parentElement.onpointermove=e=>{
+ if(e.pointerType=='mouse'){dx=(e.clientX/innerWidth-.5)*.46;dy=(e.clientY/innerHeight-.5)*.36}
+}
+function state(){
+ document.body.classList.toggle('paused',paused)
+ btn.textContent=paused?'▶':'Ⅱ'
+ btn.setAttribute('aria-pressed',String(!paused))
+}
+btn.onclick=()=>{paused=!paused;state()}
+state()
+function tick(now){
+ if(visible&&!paused&&now-last>=32){t+=Math.min(now-last,60)*.00052;last=now;draw()}
+ requestAnimationFrame(tick)
+}
+requestAnimationFrame(tick)
+</script></html>
