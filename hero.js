@@ -359,7 +359,7 @@ async function growTree(){
  stage.addEventListener('pointerleave',()=>{aimX=aimY=0})
  function treeFrame(now){
   frame=0
-  if(!active||paused||document.hidden||treeReduced.matches){stage.classList.remove('ready');return}
+  if(!active||paused||document.hidden||treeReduced.matches)return
   frame=requestAnimationFrame(treeFrame)
   if(now-prev<33)return
   clock+=Math.min(55,now-prev)*.001;prev=now
@@ -398,8 +398,8 @@ async function growTree(){
  function sync(){
   if(frame)cancelAnimationFrame(frame)
   frame=0
-  if(active&&!paused&&!document.hidden&&!treeReduced.matches)frame=requestAnimationFrame(treeFrame)
-  else{stage.classList.remove('ready');paint.clearRect(0,0,canvas.width,canvas.height)}
+  if(active&&!paused&&!document.hidden&&!treeReduced.matches)treeFrame(performance.now())
+  else if(paused||treeReduced.matches){stage.classList.remove('ready');paint.clearRect(0,0,canvas.width,canvas.height)}
  }
  new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()}).observe(stage)
  document.addEventListener('visibilitychange',sync)
