@@ -19,6 +19,7 @@ function save(path,data){
 }
 rmSync('dist',{recursive:true,force:true})
 save('/draft.svg',wordmark)
+save('/icon-urucum.png',Buffer.from(readFileSync('previews/icon-urucum.png.b64','utf8'),'base64'))
 save('/draft-icon.svg',icon)
 for(const id of ['entre-elas','brasil-mostra-japao','foto-cidade','fotografia']){
  const photo=Buffer.from(readFileSync('previews/'+id+'.jpg.b64','utf8'),'base64')
@@ -37,6 +38,8 @@ for(const [i,path] of locales.entries()){
  const page=source.replace('<script>'+original+'</script>','<script src="/studio.js" defer></script>')
   .replace(/<link rel="icon".*?>/,'<link rel="icon" href="/draft-icon.svg" type="image/svg+xml">')
   .replace(/\.logo:before\{[^}]*\}/,'')
+  .replace('<b>Motyro</b>','<img class="urucum" src="/icon-urucum.png" width="1024" height="1024" alt="">')
+  .replace('</footer>','</footer><div class="signoff" aria-hidden="true"><img src="/draft.svg" alt="" width="278" height="66" style="height:auto"></div>')
   .replace('</style>',css+readFileSync('hero.css','utf8')+'</style>')
   .replace('<header id="top">',scene+'<header id="top">')
   .replace('class=logo>Draft</a>','class=logo><img src="/draft.svg" width="278" height="66" alt="Draft"></a>')
@@ -60,7 +63,7 @@ console.log('Validated three locales, six legacy routes, structured data, anchor
 if(process.argv.includes('--serve')) createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname
  const key=files.has(path)?path:path.replace(/\/?$/,'/')+'index.html'
- const mime=key.endsWith('.jpg')?'image/jpeg':key.endsWith('.svg')?'image/svg+xml':key.endsWith('.js')?'text/javascript':key.endsWith('.xml')?'application/xml':key.endsWith('.html')?'text/html':'text/plain'
+ const mime=key.endsWith('.png')?'image/png':key.endsWith('.jpg')?'image/jpeg':key.endsWith('.svg')?'image/svg+xml':key.endsWith('.js')?'text/javascript':key.endsWith('.xml')?'application/xml':key.endsWith('.html')?'text/html':'text/plain'
  res.writeHead(files.has(key)?200:404,{...headers,'Content-Type':mime+'; charset=utf-8'})
  res.end(files.get(key)??files.get('/404.html'))
 }).listen(3000,'127.0.0.1')
