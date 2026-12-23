@@ -4,11 +4,11 @@ const heroTitle=document.querySelector('.hero h1')
 const caption=document.querySelector('.hero .row small')
 const langIndex=['en','es','pt-BR'].indexOf(document.documentElement.lang)
 const lines=[
- ['Digital|products.|Creative AI.','Ideas|in full|bloom.','Code|in|motion.'],
- ['Productos|digitales.|IA creativa.','Ideas|que|florecen.','Código|que|se mueve.'],
- ['Produtos|digitais.|IA criativa.','Ideias|que|florescem.','Código|em|ação.']
+ ['Digital|products.|Creative AI.','Ideas|in full|bloom.','Art|in|motion.','Built|with|code.','Apps|for real|people.','Stories|on|film.','Light|in|focus.'],
+ ['Productos|digitales.|IA creativa.','Ideas|que|florecen.','Arte|que|se mueve.','Ideas|en|código.','Apps|para|personas.','Historias|en|vídeo.','Luz|en|foco.'],
+ ['Produtos|digitais.|IA criativa.','Ideias|que|florescem.','Arte|em|ação.','Ideias|em|código.','Apps|para|pessoas.','Histórias|em|vídeo.','Luz|em|foco.']
 ][langIndex]
-const labels=[['Form','Bloom','Flight'],['Forma','Flor','Vuelo'],['Forma','Flor','Voo']][langIndex]
+const labels=[['Form','Bloom','Flight','Code','Apps','Film','Focus'],['Forma','Flor','Vuelo','Código','Apps','Cine','Foco'],['Forma','Flor','Voo','Código','Apps','Cinema','Foco']][langIndex]
 const glow=document.createElement('div')
 glow.className='cursor-light'
 glow.setAttribute('aria-hidden','true')
@@ -29,11 +29,83 @@ function follow(){
 const tau=PI*2
 const clamp=x=>Math.max(0,Math.min(x,1))
 const ease=x=>x*x*(3-2*x)
+// Layered outlines share a rotating extrusion axis.
+function objects(id){
+ const yaw=.34*sin(t*1.2)+dx,tip=.22*cos(t)+dy
+ ctx.rotate(.08*sin(t*.6))
+ function layer(path,z,solid=false,width=.026){
+  ctx.save()
+  ctx.transform(cos(yaw),sin(yaw)*sin(tip),0,cos(tip),z*sin(yaw),-z*sin(tip))
+  const fill=ctx.createLinearGradient(-2,-3,2,3)
+  fill.addColorStop(0,'#ffe1af');fill.addColorStop(.28,'#ff8040')
+  fill.addColorStop(.58,'#ff4214');fill.addColorStop(1,'#ffab58')
+  ctx.lineJoin='round';ctx.lineCap='round'
+  if(solid){ctx.fillStyle='#230e0b';ctx.fill(path,'evenodd')}
+  ctx.strokeStyle=fill;ctx.lineWidth=width;ctx.stroke(path);ctx.restore()
+ }
+ function extrude(path,depth=.9,n=24){
+  for(let j=0;j<=n;j++){
+   ctx.globalAlpha=.28+.72*j/n
+   layer(path,depth*(j/n-.5),j===n,j===n?.048:.018)
+  }
+ }
+ function rect(x,y,w,h,r){
+  const p=new Path2D();p.roundRect(x,y,w,h,r);return p
+ }
+ function disk(x,y,r){
+  const p=new Path2D();p.arc(x,y,r,0,tau);return p
+ }
+ if(id===3){
+  const path=new Path2D('M-1.26 -1.93 L-3.43 0 -1.26 1.93 -.86 1.43 -2.41 0 -.86 -1.43 Z M1.26 -1.93 L3.43 0 1.26 1.93 .86 1.43 2.41 0 .86 -1.43 Z M.41 -2.54 L1.04 -2.54 -.41 2.54 -1.04 2.54 Z')
+  extrude(path,1.35)
+  for(let j=0;j<9;j++){
+   ctx.save();ctx.scale(1-j*.012,1-j*.015)
+   layer(path,.7+j*.013,false,.012);ctx.restore()
+  }
+ }else if(id===4){
+  extrude(rect(-1.83,-3.27,3.66,6.54,.53),.66)
+  layer(rect(-1.7,-3.12,3.4,6.24,.45),.36)
+  layer(rect(-.43,-2.95,.86,.15,.075),.37,true)
+  layer(rect(-.54,2.82,1.08,.05,.025),.39)
+  for(let j=0;j<12;j++){
+   const y=-2.08+Math.floor(j/3)*1.16,x=(j%3-1)*1.04
+   const z=.56+.29*sin(t*2-j*.52)
+   for(let n=0;n<6;n++)layer(rect(x-.39,y-.39,.78,.78,.2),z+n*.046,n===0,.026)
+   layer(disk(x,y,.115),z+.32,false,.07)
+  }
+ }else if(id===5){
+  const frame=new Path2D('M-3.2 -1.38 Q-3.2 -1.8 -2.78 -1.8 H-1.2 L-.75 -2.46 H1.04 L1.56 -1.8 H2.78 Q3.2 -1.8 3.2 -1.38 V1.72 Q3.2 2.14 2.78 2.14 H-2.78 Q-3.2 2.14 -3.2 1.72 Z')
+  extrude(frame,1)
+  layer(rect(-2.67,-2.04,.88,.22,.06),.35,true)
+  layer(rect(1.98,-1.43,.73,.37,.08),.53)
+  for(let j=0;j<10;j++)layer(rect(-3+j*.067,-1.17,.06,2.84,.03),.54)
+  for(let j=0;j<26;j++)layer(disk(.18,.13,1.59-j*.009),.53+j*.04,j===25)
+  for(let j=0;j<10;j++)layer(disk(.18,.13,1.26-j*.093),1.55-j*.065,false,.034)
+  layer(disk(-.22,-.25,.15),1.59,false,.13)
+ }else{
+  ctx.rotate(t*.25)
+  for(let j=0;j<12;j++)layer(disk(0,0,3.22-j*.029),.4-j*.078)
+  const r=1.02+.44*sin(t*2.1)
+  for(let i=0;i<8;i++){
+   ctx.rotate(tau/8)
+   for(let j=0;j<27;j++){
+    const a=j/27*tau/8
+    const p=new Path2D()
+    p.moveTo(r*cos(a),r*sin(a))
+    p.quadraticCurveTo(1.9*cos(a+.48),1.9*sin(a+.48),2.83*cos(a+1.05),2.83*sin(a+1.05))
+    layer(p,.1+j*.014,false,j===0?.058:.025)
+   }
+  }
+  layer(disk(0,0,r),.1)
+ }
+}
+
 function surface(id){
  if(!id){draw();return}
  const w=c.width,h=c.height,s=Math.min(w,h)/7.9
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h)
  ctx.setTransform(s,0,0,s,w*.51,h*.51)
+ if(id>=3){objects(id);return}
  const yaw=dx+.14*sin(t),pitch=dy+.18*cos(t*.8)
  const cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch)
  function project(x,y,z){
@@ -116,7 +188,7 @@ function sample(id){
  return p.length?p:[45150]
 }
 let elapsed=0,cloud=null,current=0
-const hold=5500,travel=2250
+const hold=4100,travel=1800
 function particles(a,b){
  const from=sample(a),to=sample(b)
  let seed=73
@@ -139,11 +211,11 @@ function headline(id){
   if(line.endsWith('.')){const dot=document.createElement('em');dot.textContent='.';nodes.push(dot)}
  }
  heroTitle.replaceChildren(...nodes)
- caption.textContent='0'+(id+1)+' / '+labels[id]
+ caption.textContent='0'+(id+1)+' — 07 / '+labels[id]
 }
 function renderHero(){
  if(!c.width||!c.height)return
- const period=hold+travel,slot=Math.floor(elapsed/period)%3,next=(slot+1)%3
+ const period=hold+travel,slot=Math.floor(elapsed/period)%lines.length,next=(slot+1)%lines.length
  const phase=(elapsed%period-hold)/travel
  headline(phase<.5?slot:next)
  if(phase<=0){cloud=null;surface(slot);heroTitle.style.opacity='1';heroTitle.style.transform='';return}
@@ -176,7 +248,7 @@ function animate(now){
  }
  requestAnimationFrame(animate)
 }
-caption.textContent='01 / '+labels[0]
+caption.textContent='01 — 07 / '+labels[0]
 heroTitle.setAttribute('aria-label',lines[0].replaceAll('|',' '))
 requestAnimationFrame(animate)
 function settle(){
@@ -186,3 +258,37 @@ function settle(){
  renderHero()
 }
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>requestAnimationFrame(settle))
+// Once the hero is out of view, reuse its artwork as a low-contrast backdrop.
+// Cache a single frame per section; scroll changes only the layer transform.
+const echo=document.createElement('canvas')
+echo.className='echo'
+echo.width=echo.height=580
+const echoCtx=echo.getContext('2d')
+document.querySelector('.depth').append(echo)
+const chapters=[['services',3],['work',5],['products',1],['studio',6],['contact',2]].map(([key,id])=>[document.getElementById(key),id])
+let lastEcho=-1,echoRequest=0
+function updateEcho(){
+ echoRequest=0
+ const y=scrollY,windowH=innerHeight
+ if(paused||matchMedia('(prefers-reduced-motion: reduce)').matches||y<1){
+  echo.style.opacity='0';return
+ }
+ let id=-1
+ for(const [section,key] of chapters)if(section.getBoundingClientRect().top<windowH*.63)id=key
+ if(id===-1||visible){echo.style.opacity='0';return}
+ if(id!==lastEcho&&c.width&&c.height){
+  lastEcho=id
+  const size=Math.min(c.width,c.height)
+  surface(id)
+  echoCtx.clearRect(0,0,580,580)
+  echoCtx.drawImage(c,c.width*.51-size/2,c.height*.51-size/2,size,size,0,0,580,580)
+  renderHero()
+ }
+ const progress=y/Math.max(1,document.documentElement.scrollHeight-windowH)
+ echo.style.opacity=innerWidth>820?'.15':'.09'
+ echo.style.transform='translateY('+(-progress*29)+'vh) rotate('+(progress*68-30)+'deg) scale('+(.8+.4*progress)+')'
+}
+function scrollEcho(){if(!echoRequest)echoRequest=requestAnimationFrame(updateEcho)}
+addEventListener('scroll',scrollEcho,{passive:true})
+btn.addEventListener('click',scrollEcho)
+new IntersectionObserver(scrollEcho).observe(c)
