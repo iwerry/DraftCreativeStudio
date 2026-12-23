@@ -30,14 +30,14 @@ const legacy={'/services':'/#services','/servicos':'/pt-br/#services','/projects
 for(const [i,path] of locales.entries()){
  const source=readFileSync('global'+path+'index.html','utf8')
  const original=source.match(/<script>([\s\S]*?)<\/script>/)[1]
- const js=original+motion+'\n'+readFileSync('contact.js','utf8')
+ const js=original+readFileSync('hero.js','utf8')+'\n'+motion+'\n'+readFileSync('contact.js','utf8')
  new Script(js)
  assert.equal(js,files.get('/studio.js')??js)
  save('/studio.js',js)
  const page=source.replace('<script>'+original+'</script>','<script src="/studio.js" defer></script>')
   .replace(/<link rel="icon".*?>/,'<link rel="icon" href="/draft-icon.svg" type="image/svg+xml">')
   .replace(/\.logo:before\{[^}]*\}/,'')
-  .replace('</style>',css+'</style>')
+  .replace('</style>',css+readFileSync('hero.css','utf8')+'</style>')
   .replace('<header id="top">',scene+'<header id="top">')
   .replace('class=logo>Draft</a>','class=logo><img src="/draft.svg" width="278" height="66" alt="Draft"></a>')
  assert(page.includes('src="/draft.svg"') && page.includes('class="depth"'))
