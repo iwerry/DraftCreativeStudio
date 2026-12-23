@@ -41,8 +41,6 @@ h2{font-size:clamp(46px,6vw,115px);letter-spacing:-.07em;line-height:1;margin:30
 .split{display:grid;grid-template-columns:1fr 1.25fr;gap:5vw;align-items:center}
 .stage{background:radial-gradient(ellipse at bottom,#5347ad,#201c42 59%,#19192b);border-radius:20px;position:relative;overflow:hidden;aspect-ratio:1.2;display:grid;place-items:center}
 .stage b{font-size:7vw;letter-spacing:-.08em;z-index:1;text-shadow:0 4px 40px #161040}
-.stage i{position:absolute;width:75%;aspect-ratio:1;border:1px solid #d2bcff70;border-radius:48% 52% 66% 34%;transform:rotate(var(--r)) scaleX(.62);animation:spin 22s linear infinite}
-@keyframes spin{to{transform:rotate(calc(var(--r) + 360deg)) scaleX(.62)}}
 .stage small{position:absolute;bottom:7%;text-align:center}
 .links{display:flex;gap:24px;flex-wrap:wrap;margin-top:30px;font-size:15px}
 details,.work{display:block;padding:26px 0;border-bottom:1px solid var(--l)}
@@ -114,7 +112,7 @@ article .pill{font-size:15px;margin-top:18px}
 <h1>Produtos<br>digitais<em>.</em><br>IA criativa<em>.</em></h1>
 <p>Criamos sites, aplicações e ferramentas de IA sob medida para sua equipe.</p>
 <div class=offers><a class="pill hot" href="#web">Sites e aplicações ↓</a><a class=pill href="#ai">Ferramentas de IA ↓</a></div>
-<div class=row><small>01 / KINETIC FORM</small><button id=play aria-label="Animação">Ⅱ</button></div>
+<div class=row><small>01 / KINETIC FORM</small><button id=prev aria-label="Forma anterior">←</button><button id=play aria-label="Animação">Ⅱ</button><button id=next aria-label="Próxima forma">→</button></div>
 </div>
 <section id=services><div class=tag>Desenvolvimento sob medida</div>
 <div class=cards><article id=web><h3>Sites e aplicações</h3><p>Da página de lançamento ao MVP funcional. Desenhamos as telas e desenvolvemos o front-end responsivo.</p><a class=pill href="#contact" data-topic="Web">Pedir orçamento ↗</a></article>
@@ -135,7 +133,7 @@ article .pill{font-size:15px;margin-top:18px}
 <p>Um espaço de criação multilíngue com IA para equipes criativas. A ideia é preservar o contexto e os arquivos do projeto do roteiro à imagem, ao áudio e ao vídeo. Estamos desenvolvendo a plataforma para os idiomas das dez maiores economias por PIB.</p>
 <a class="pill hot" href="#contact" data-topic="Motyro">Propor uma parceria ↗</a>
 <div class=links><a href="https://www.instagram.com/motyro.ai/">Instagram ↗</a><a href="https://x.com/motyroai">X ↗</a></div></div>
-<div class=stage aria-hidden=true><b>Motyro</b><small>TEXT · IMAGE · AUDIO · VIDEO</small></div></div>
+<div class=stage aria-hidden=true><img class="urucum" src="/icon-urucum.png" width="1024" height="1024" alt=""><canvas class="tree"></canvas><div class="tree-copy"><strong>Uma ideia. Quatro formas de criar.</strong><small>Texto · Imagem · Áudio · Vídeo</small></div></div></div>
 <details id=skills><summary>Ver 6 skills de IA de código aberto</summary><a href="https://github.com/iwerry/creator-skill-universal">Creator Skill Universal ↗<p>Cria, testa e empacota skills de IA reutilizáveis.</p></a>
 <a href="https://github.com/iwerry/designerx">DesignerX ↗<p>Revisa clareza, consistência e acessibilidade de interfaces.</p></a>
 <a href="https://github.com/iwerry/code2video">code2video · AI Motion Director ↗<p>Transforma código em vídeos animados com som sincronizado.</p></a>
@@ -171,11 +169,6 @@ article .pill{font-size:15px;margin-top:18px}
 <script>
 if(location.hash==='#editorial') document.getElementById('editorial').open=true
 document.querySelector('nav [hreflang="'+document.documentElement.lang+'"]').setAttribute('aria-current','page')
-for(let i=0;i<34;i++){
- const ring=document.createElement('i')
- ring.style.setProperty('--r',i*5.3+'deg')
- document.querySelector('.stage').append(ring)
-}
 const c=document.querySelector('canvas'),ctx=c.getContext('2d'),btn=document.querySelector('#play')
 const {sin,cos,PI}=Math
 let t=0,dx=0,dy=0,visible=true,last=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
