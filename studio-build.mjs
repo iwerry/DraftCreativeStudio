@@ -1,16 +1,51 @@
-import {mkdirSync, copyFileSync, cpSync, readFileSync, writeFileSync} from 'node:fs';
-
-// Retain the Vite/React entry point for existing routes.
-for (const route of ['services','servicos','projects','projetos','investigative-journalism','osint']) {
-  mkdirSync('dist/' + route, {recursive:true});
-  copyFileSync('dist/index.html', 'dist/' + route + '/index.html');
+import {mkdirSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
+import {createServer} from 'node:http'
+import {Script} from 'node:vm'
+import assert from 'node:assert/strict'
+const origin='https://draftcreative.com.br'
+const headers={
+ 'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'",
+ 'X-Content-Type-Options':'nosniff',
+ 'X-Frame-Options':'DENY',
+ 'Referrer-Policy':'strict-origin-when-cross-origin',
+ 'Permissions-Policy':'camera=(), microphone=(), geolocation=()'
 }
-cpSync('global', 'dist', {recursive:true});
-const origin = 'https://draftcreative.com.br/';
-const pages = ['', 'es/', 'pt-br/', 'servicos', 'projetos', 'investigative-journalism'];
-writeFileSync('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  pages.map(path => '  <url><loc>' + origin + path + '</loc></url>').join('\n') + '\n</urlset>\n');
-for (const path of pages.slice(0,3)) {
-  const html = readFileSync('dist/' + path + 'index.html','utf8');
-  if (!html.includes('href="' + origin + path + '"') || html.includes('workers.dev')) throw Error('Invalid landing page: ' + path);
+const files=new Map()
+function save(path,data){
+ files.set(path,data)
+ mkdirSync('dist'+path.slice(0,path.lastIndexOf('/')),{recursive:true})
+ writeFileSync('dist'+path,data)
 }
+rmSync('dist',{recursive:true,force:true})
+const locales=['/','/es/','/pt-br/']
+const legacy={'/services':'/#services','/servicos':'/pt-br/#services','/projects':'/#work','/projetos':'/pt-br/#work','/investigative-journalism':'/#editorial','/osint':'/#editorial'}
+for(const [i,path] of locales.entries()){
+ const source=readFileSync('global'+path+'index.html','utf8')
+ const js=source.match(/<script>([\s\S]*?)<\/script>/)[1]
+ new Script(js)
+ assert.equal(js,files.get('/studio.js')??js)
+ save('/studio.js',js)
+ const page=source.replace('<script>'+js+'</script>','<script src="/studio.js" defer></script>')
+ assert(page.includes('<html lang="'+['en','es','pt-BR'][i]+'"'))
+ assert(page.includes('rel=canonical href="'+origin+path+'"'))
+ assert(!/workers\.dev|draftcreativestudio\.com|\[\[/.test(page))
+ JSON.parse(page.match(/application\/ld\+json">([^<]+)/)[1])
+ for(const [,id] of page.matchAll(/href="#([^"]+)"/g)) assert(new RegExp('id="?'+id+'[" >]').test(page),id)
+ for(const link of locales) assert(page.includes('href="'+link+'"'))
+ save(path+'index.html',page)
+}
+for(const [path,target] of Object.entries(legacy)){
+ save(path+'/index.html','<!doctype html><meta charset=utf-8><meta http-equiv=refresh content="0;url='+target+'"><link rel=canonical href="'+origin+target.split('#')[0]+'"><title>Draft</title><a href="'+target+'">Draft Creative Studio →</a>')
+}
+save('/robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n')
+save('/sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+locales.map(p=>'<url><loc>'+origin+p+'</loc></url>').join('')+'</urlset>')
+save('/_headers','/*\n'+Object.entries(headers).map(([k,v])=>'  '+k+': '+v).join('\n')+'\n')
+save('/404.html','<!doctype html><meta charset=utf-8><title>404 | Draft</title><h1>404</h1><a href="/">Draft Creative Studio ↗</a>')
+console.log('Validated three locales, six legacy routes, structured data, anchors and JS.')
+if(process.argv.includes('--serve')) createServer((req,res)=>{
+ const path=new URL(req.url,'http://localhost').pathname
+ const key=files.has(path)?path:path.replace(/\/?$/,'/')+'index.html'
+ const mime=key.endsWith('.js')?'text/javascript':key.endsWith('.xml')?'application/xml':key.endsWith('.html')?'text/html':'text/plain'
+ res.writeHead(files.has(key)?200:404,{...headers,'Content-Type':mime+'; charset=utf-8'})
+ res.end(files.get(key)??files.get('/404.html'))
+}).listen(3000,'127.0.0.1')
