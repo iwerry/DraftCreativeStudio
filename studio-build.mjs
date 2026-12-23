@@ -20,6 +20,11 @@ function save(path,data){
 rmSync('dist',{recursive:true,force:true})
 save('/draft.svg',wordmark)
 save('/draft-icon.svg',icon)
+for(const id of ['entre-elas','brasil-mostra-japao','foto-cidade','fotografia']){
+ const photo=Buffer.from(readFileSync('previews/'+id+'.jpg.b64','utf8'),'base64')
+ assert(photo.readUInt16BE(0)===0xffd8 && photo.readUInt16BE(photo.length-2)===0xffd9)
+ save('/work/'+id+'.jpg',photo)
+}
 const locales=['/','/es/','/pt-br/']
 const legacy={'/services':'/#services','/servicos':'/pt-br/#services','/projects':'/#work','/projetos':'/pt-br/#work','/investigative-journalism':'/#editorial','/osint':'/#editorial'}
 for(const [i,path] of locales.entries()){
@@ -55,7 +60,7 @@ console.log('Validated three locales, six legacy routes, structured data, anchor
 if(process.argv.includes('--serve')) createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname
  const key=files.has(path)?path:path.replace(/\/?$/,'/')+'index.html'
- const mime=key.endsWith('.svg')?'image/svg+xml':key.endsWith('.js')?'text/javascript':key.endsWith('.xml')?'application/xml':key.endsWith('.html')?'text/html':'text/plain'
+ const mime=key.endsWith('.jpg')?'image/jpeg':key.endsWith('.svg')?'image/svg+xml':key.endsWith('.js')?'text/javascript':key.endsWith('.xml')?'application/xml':key.endsWith('.html')?'text/html':'text/plain'
  res.writeHead(files.has(key)?200:404,{...headers,'Content-Type':mime+'; charset=utf-8'})
  res.end(files.get(key)??files.get('/404.html'))
 }).listen(3000,'127.0.0.1')
