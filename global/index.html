@@ -41,8 +41,6 @@ h2{font-size:clamp(46px,6vw,115px);letter-spacing:-.07em;line-height:1;margin:30
 .split{display:grid;grid-template-columns:1fr 1.25fr;gap:5vw;align-items:center}
 .stage{background:radial-gradient(ellipse at bottom,#5347ad,#201c42 59%,#19192b);border-radius:20px;position:relative;overflow:hidden;aspect-ratio:1.2;display:grid;place-items:center}
 .stage b{font-size:7vw;letter-spacing:-.08em;z-index:1;text-shadow:0 4px 40px #161040}
-.stage i{position:absolute;width:75%;aspect-ratio:1;border:1px solid #d2bcff70;border-radius:48% 52% 66% 34%;transform:rotate(var(--r)) scaleX(.62);animation:spin 22s linear infinite}
-@keyframes spin{to{transform:rotate(calc(var(--r) + 360deg)) scaleX(.62)}}
 .stage small{position:absolute;bottom:7%;text-align:center}
 .links{display:flex;gap:24px;flex-wrap:wrap;margin-top:30px;font-size:15px}
 details,.work{display:block;padding:26px 0;border-bottom:1px solid var(--l)}
@@ -114,7 +112,7 @@ article .pill{font-size:15px;margin-top:18px}
 <h1>Digital<br>products<em>.</em><br>Creative AI<em>.</em></h1>
 <p>We build websites, web apps and custom AI tools for your team.</p>
 <div class=offers><a class="pill hot" href="#web">Websites & apps ↓</a><a class=pill href="#ai">Custom AI tools ↓</a></div>
-<div class=row><small>01 / KINETIC FORM</small><button id=play aria-label="Animation">Ⅱ</button></div>
+<div class=row><small>01 / KINETIC FORM</small><button id=prev aria-label="Previous shape">←</button><button id=play aria-label="Animation">Ⅱ</button><button id=next aria-label="Next shape">→</button></div>
 </div>
 <section id=services><div class=tag>Custom development</div>
 <div class=cards><article id=web><h3>Websites & apps</h3><p>From a launch page to a working MVP. We design the screens and build the responsive front end.</p><a class=pill href="#contact" data-topic="Web">Request a quote ↗</a></article>
@@ -135,7 +133,7 @@ article .pill{font-size:15px;margin-top:18px}
 <p>A multilingual AI workspace for creative teams. The goal is to carry the same brief, files and context from a first draft to images, audio and video. We’re designing for the languages of the world’s ten largest economies by GDP.</p>
 <a class="pill hot" href="#contact" data-topic="Motyro">Discuss a partnership ↗</a>
 <div class=links><a href="https://www.instagram.com/motyro.ai/">Instagram ↗</a><a href="https://x.com/motyroai">X ↗</a></div></div>
-<div class=stage aria-hidden=true><b>Motyro</b><small>TEXT · IMAGE · AUDIO · VIDEO</small></div></div>
+<div class=stage aria-hidden=true><img class="urucum" src="/icon-urucum.png" width="1024" height="1024" alt=""><canvas class="tree"></canvas><div class="tree-copy"><strong>One idea. Four ways to create.</strong><small>Text · Image · Audio · Video</small></div></div></div>
 <details id=skills><summary>Explore 6 open-source AI skills</summary><a href="https://github.com/iwerry/creator-skill-universal">Creator Skill Universal ↗<p>Create, test and package reusable AI skills.</p></a>
 <a href="https://github.com/iwerry/designerx">DesignerX ↗<p>Review interface clarity, consistency and accessibility.</p></a>
 <a href="https://github.com/iwerry/code2video">code2video · AI Motion Director ↗<p>Turn code into animated videos with synchronized sound.</p></a>
@@ -171,11 +169,6 @@ article .pill{font-size:15px;margin-top:18px}
 <script>
 if(location.hash==='#editorial') document.getElementById('editorial').open=true
 document.querySelector('nav [hreflang="'+document.documentElement.lang+'"]').setAttribute('aria-current','page')
-for(let i=0;i<34;i++){
- const ring=document.createElement('i')
- ring.style.setProperty('--r',i*5.3+'deg')
- document.querySelector('.stage').append(ring)
-}
 const c=document.querySelector('canvas'),ctx=c.getContext('2d'),btn=document.querySelector('#play')
 const {sin,cos,PI}=Math
 let t=0,dx=0,dy=0,visible=true,last=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
