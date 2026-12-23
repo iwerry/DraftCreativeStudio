@@ -38,7 +38,6 @@ for(const [i,path] of locales.entries()){
  const page=source.replace('<script>'+original+'</script>','<script src="/studio.js" defer></script>')
   .replace(/<link rel="icon".*?>/,'<link rel="icon" href="/draft-icon.svg" type="image/svg+xml">')
   .replace(/\.logo:before\{[^}]*\}/,'')
-  .replace('<b>Motyro</b>','<img class="urucum" src="/icon-urucum.png" width="1024" height="1024" alt="">')
   .replace('</footer>','</footer><div class="signoff" aria-hidden="true"><img src="/draft.svg" alt="" width="278" height="66" style="height:auto"></div>')
   .replace('</style>',css+readFileSync('hero.css','utf8')+'</style>')
   .replace('<header id="top">',scene+'<header id="top">')
